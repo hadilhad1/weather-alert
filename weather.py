@@ -1,5 +1,6 @@
 import json
 import os
+import urllib.error
 import urllib.request
 
 URL = (
@@ -12,7 +13,7 @@ URL = (
 
 
 def main():
-    webhook = os.environ["SLACK_WEBHOOK_URL"]
+    webhook = os.environ["SLACK_WEBHOOK_URL"].strip()
 
     with urllib.request.urlopen(URL, timeout=30) as r:
         d = json.load(r)["daily"]
@@ -32,7 +33,10 @@ def main():
         data=json.dumps({"text": text}).encode(),
         headers={"Content-Type": "application/json"},
     )
-    urllib.request.urlopen(req, timeout=30)
+    try:
+        urllib.request.urlopen(req, timeout=30)
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"Slack error {e.code}: {e.read().decode()}")
 
 
 if __name__ == "__main__":
