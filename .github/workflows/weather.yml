@@ -2,7 +2,7 @@ name: Daily weather to Slack
 
 on:
   schedule:
-    - cron: "30 5 * * *"   # 05:30 UTC = 11:00 AM IST
+     - cron: "0 6 * * *"   # 06:00 UTC = 11:30 AM IST
   workflow_dispatch:        # adds a "Run workflow" button for testing
 
 jobs:
